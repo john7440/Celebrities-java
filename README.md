@@ -1,29 +1,20 @@
-# 🎉 Système de détection de Célébrités dans une Liste d'Invités
+# Détection de célébrités en Java
 
-Ce projet Java permet d’identifier les célébrités parmi un groupe d’invités, en se basant sur deux critères :
-1. Une célébrité est connue par tous les autres invités
-2. Une célébrité ne connait que d'autres célébrités
----
-### 📁 Méthodes clés :
-- **findKnownByEveryone()** : identifie les invités connus par tous les autres
-- **filteringCelebrities()** : filtre les candidats pour ne garder que ceux qui ne connaissent que d'autres célébrités
----
-### 🧠 Logique du programme
-1. **findKnownByEveryone()** :
-   Avec cette méthodeon parcourt tous les invités et vérifie pour chacun s’il est connu par tous les autres. Si c’est le cas, il est ajouté à la liste des célébrités potentielles.
-2. **filteringCelebrities()** :
-   Cette méthode prend les célébrités potentielles et élimine celles qui connaissent des personnes lambda. Elle répète ce filtrage jusqu’à la stabilisation de la liste des célébrités.
-3. **main()** :
-   - On initialise les invités avec leurs noms et les relations de connaissance
-   - On identifie les célébrités potentielles
-   - On applique ensuite le filtrage final
-   - Affiche les célébrités trouvées ou un message si aucune n'a été trouvée
----
-### 🚀 Pour exécuter le projet
-1. Compiler le fichier:
+Exercice Java qui identifie les célébrités dans un réseau d’invités. Une célébrité doit être connue de tous les autres invités et ne connaître que des célébrités.
 
-         javac Main.java
-2. Lancer le programme:
+## Fonctionnement
 
-         java fr.ex.java.Main
-  
+1. `findKnownByEveryone()` retient les invités que tous les autres connaissent.
+2. `filteringCelebrities()` élimine les candidats qui connaissent des invités hors de cette liste. Le filtrage se répète jusqu’à ce que la liste se stabilise.
+3. `main()` affiche les noms retenus à partir d’un exemple défini dans [Main.java](src/fr/ex/java/Main.java).
+
+## Utilisation
+
+Avec un JDK, depuis la racine :
+
+```bash
+javac -encoding UTF-8 -d out src/fr/ex/java/Main.java
+java -cp out fr.ex.java.Main
+```
+
+Le programme utilise la bibliothèque standard Java. Aucune saisie ni dépendance externe n’est nécessaire.
